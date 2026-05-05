@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance — Livestock & AgriPet Store{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">👥 Attendance</h4>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4 p-3">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Store</label>
+            <select class="form-select form-select-sm" name="store">
+                <option value="">All Stores</option>
+                {% for store in stores %}
+                <option value="{{ store.id }}" {% if selected_store == store.id|stringformat:'s' %}selected{% endif %}>
+                    {{ store.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Date</label>
+            <input type="date" class="form-control form-control-sm" name="date"
+                   value="{{ selected_date }}">
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-dark btn-sm w-100">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Staff</th>
+                    <th>Store</th>
+                    <th>Date</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.staff.name }}</td>
+                    <td>{{ record.staff.store.name }}</td>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.time_in|default:"—" }}</td>
+                    <td>{{ record.time_out|default:"—" }}</td>
+                    <td>
+                        {% if record.status == 'present' %}
+                            <span class="badge bg-success">Present</span>
+                        {% elif record.status == 'absent' %}
+                            <span class="badge bg-danger">Absent</span>
+                        {% elif record.status == 'late' %}
+                            <span class="badge bg-warning text-dark">Late</span>
+                        {% else %}
+                            <span class="badge bg-info text-dark">Leave</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ record.notes|default:"—" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center text-muted py-3">No attendance records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

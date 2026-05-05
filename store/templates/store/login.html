@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Login — Livestock & AgriPet Store{% endblock %}
+
+{% block auth_content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-dark">
+    <div class="card shadow" style="width: 100%; max-width: 400px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">🏪</h2>
+                <h4 class="fw-bold">Livestock & AgriPet Store</h4>
+                <p class="text-muted small">Sign in to continue</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-danger py-2">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold">Username</label>
+                    <input type="text" class="form-control" id="username" name="username"
+                           placeholder="Enter username" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control" id="password" name="password"
+                           placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-dark w-100 fw-semibold">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
